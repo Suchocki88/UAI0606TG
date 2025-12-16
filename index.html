@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 6.7: Accountability When AI Systems Fail - Teacher's Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+        .lesson-info {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .nav-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.4rem;
+            margin-top: 1rem;
+        }
+        .nav-buttons a {
+            display: block;
+            padding: 0.4rem 0.6rem;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            transition: background 0.2s;
+            border: 1px solid rgba(255,255,255,0.3);
+            text-align: center;
+        }
+        .nav-buttons a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .content {
+            padding: 2rem;
+        }
+        .section {
+            margin-bottom: 3rem;
+        }
+        .section h2 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #667eea;
+        }
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .section h4 {
+            color: #555;
+            font-size: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .highlight-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .highlight-box h4 {
+            color: #1976d2;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .warning-box h4 {
+            color: #e65100;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .tip-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .tip-box h4 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .script-box {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+        .script-label {
+            font-size: 0.8rem;
+            color: #666;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-style: normal;
+            text-transform: uppercase;
+        }
+        .timeline {
+            margin: 1rem 0;
+        }
+        .timeline-item {
+            display: flex;
+            margin-bottom: 1rem;
+            border-left: 3px solid #667eea;
+            padding-left: 1rem;
+        }
+        .timeline-time {
+            min-width: 100px;
+            font-weight: bold;
+            color: #667eea;
+            font-size: 0.9rem;
+        }
+        .timeline-content {
+            flex: 1;
+        }
+        .timeline-content ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        .timeline-content li {
+            margin-bottom: 0.3rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        th {
+            background: #f5f5f5;
+            font-weight: bold;
+        }
+        .rubric-table td:first-child {
+            width: 80px;
+            text-align: center;
+            font-weight: bold;
+        }
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        li {
+            margin-bottom: 0.4rem;
+        }
+        .perspective-card {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+        }
+        .perspective-card strong {
+            color: #667eea;
+        }
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .print-button:hover {
+            background: #45a049;
+        }
+        @media print {
+            .print-button {
+                display: none;
+            }
+            .header {
+                position: relative;
+            }
+            .nav-buttons {
+                display: none;
+            }
+            body {
+                background: white;
+            }
+            .container {
+                height: auto;
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lesson 6.7: Accountability When AI Systems Fail</h1>
+            <div class="subtitle">Teacher's Guide | Discussion Day</div>
+            <div class="lesson-info">Chapter 6: AI and High-Stakes Decisions</div>
+            <div class="nav-buttons">
+                <a href="#overview">Overview</a>
+                <a href="#objectives">Objectives</a>
+                <a href="#materials">Materials</a>
+                <a href="#preparation">Preparation</a>
+                <a href="#lesson-flow">Lesson Flow</a>
+                <a href="#facilitation">Facilitation</a>
+                <a href="#round1">Round 1</a>
+                <a href="#round2">Rounds 2-3</a>
+                <a href="#round4">Round 4</a>
+                <a href="#assessment">Assessment</a>
+            </div>
+        </div>
+
+        <button class="print-button" onclick="window.print()">Print Guide</button>
+
+        <div class="content">
+            <!-- OVERVIEW SECTION -->
+            <section id="overview" class="section">
+                <h2>Lesson Overview</h2>
+                <div class="highlight-box">
+                    <h4>The Big Idea</h4>
+                    <p>When algorithmic systems cause harm, responsibility is distributed across many actors—designers, deployers, frontline workers, policymakers—each of whom can point to others as the source of the problem. This creates an "accountability gap" where harm occurs but no single actor appears fully responsible. Today's discussion maps how responsibility flows (and disappears) across these roles.</p>
+                </div>
+
+                <h3>Connection to Prior Learning</h3>
+                <p>This lesson builds directly on earlier Chapter 6 work:</p>
+                <ul>
+                    <li><strong>Lesson 6.4 (Fairness Lab):</strong> Experiment 4 asked "who should decide which fairness definition to use?" This lesson asks the follow-up: "who is responsible when the system causes harm?"</li>
+                    <li><strong>Lesson 6.3 (Criminal Justice):</strong> Students examined how the same tool is experienced differently by different stakeholders. This lesson uses a similar multi-perspective structure.</li>
+                    <li><strong>Chapter 4 (Bias):</strong> Students learned that AI systems inherit patterns from training data. The BenefitCheck scenario shows what happens when those inherited patterns produce real-world harm at scale.</li>
+                </ul>
+
+                <h3>Why This Lesson Matters</h3>
+                <p>Students will encounter algorithmic decision-making throughout their lives—in hiring, lending, healthcare, education, and government services. Understanding how accountability works (and fails) prepares them to ask better questions when they're affected by these systems and to think critically about policy proposals for AI governance. The lesson's core insight—that distributed systems can produce harm without any single accountable party—is essential civic knowledge.</p>
+            </section>
+
+            <!-- OBJECTIVES SECTION -->
+            <section id="objectives" class="section">
+                <h2>Learning Objectives</h2>
+                <p>By the end of this lesson, students will be able to:</p>
+                <ol>
+                    <li>Identify how responsibility for algorithmic harm is distributed across multiple actors (designers, deployers, workers, policymakers)</li>
+                    <li>Explain why each actor can construct a coherent defense that points responsibility elsewhere</li>
+                    <li>Recognize patterns that make algorithmic accountability difficult (scale, distance, deference, limited visibility)</li>
+                    <li>Evaluate different accountability approaches (strict liability, explainability, human review rights, impact assessments)</li>
+                    <li>Articulate conditions that would strengthen algorithmic accountability</li>
+                </ol>
+            </section>
+
+            <!-- MATERIALS SECTION -->
+            <section id="materials" class="section">
+                <h2>Materials Needed</h2>
+                <ul>
+                    <li>Student lesson handout (Lesson 6.7)</li>
+                    <li>Field journals</li>
+                    <li>Role assignment cards (5 roles—can be printed or displayed)</li>
+                    <li>Timer for discussion rounds</li>
+                    <li>Whiteboard or display for whole-class synthesis</li>
+                </ul>
+
+                <h3>Role Assignment Cards</h3>
+                <p>Prepare five cards (one per group) with the following roles. Each card should include the role name and a brief framing question:</p>
+                
+                <div class="perspective-card">
+                    <strong>Harmed Person:</strong> You are a family who was incorrectly denied housing assistance by BenefitCheck. You lost your housing while waiting for an appeal. How do you explain what happened to you?
+                </div>
+                <div class="perspective-card">
+                    <strong>System Builder (Vendor):</strong> Your company built BenefitCheck to the state's specifications. You marketed it as "95% accurate" based on internal testing. How do you explain what went wrong?
+                </div>
+                <div class="perspective-card">
+                    <strong>System Deployer (State Agency):</strong> You chose to implement BenefitCheck to reduce costs and speed up processing. You waived the pilot period due to budget deadlines. How do you explain what went wrong?
+                </div>
+                <div class="perspective-card">
+                    <strong>Frontline Worker (Caseworker):</strong> You processed BenefitCheck decisions daily. You were trained to trust the system's accuracy and lacked authority to override it. How do you explain what went wrong?
+                </div>
+                <div class="perspective-card">
+                    <strong>Policymaker/Regulator:</strong> You approved funding for automated benefits processing and set efficiency targets. You relied on the agency's expertise. How do you explain what went wrong?
+                </div>
+            </section>
+
+            <!-- PREPARATION SECTION -->
+            <section id="preparation" class="section">
+                <h2>Preparation</h2>
+                <h3>Before Class</h3>
+                <ul>
+                    <li>Review the BenefitCheck scenario (Section E) so you can answer clarifying questions</li>
+                    <li>Prepare role cards—one set per group of 3-5 students</li>
+                    <li>Decide how to handle class sizes that don't divide evenly into five groups (see note below)</li>
+                    <li>Review the "Observed Patterns" (Section C) to help students connect patterns to the scenario</li>
+                    <li>Consider which students might have personal experience with benefits systems and plan accordingly</li>
+                </ul>
+
+                <div class="tip-box">
+                    <h4>Handling Different Class Sizes</h4>
+                    <p>With five roles and typical class sizes, you may need to adjust:</p>
+                    <ul>
+                        <li><strong>25 students:</strong> Five groups of 5, one role each—ideal setup</li>
+                        <li><strong>30 students:</strong> Six groups—duplicate one role (Deployer or Builder work well as duplicates since they have the most decision points)</li>
+                        <li><strong>20 students:</strong> Four groups of 5—combine Policymaker with Deployer, or have one student observe and report on patterns across groups</li>
+                        <li><strong>Fewer than 20:</strong> Smaller groups work fine; ensure all five roles are represented</li>
+                    </ul>
+                </div>
+
+                <h3>Key Background: The BenefitCheck Scenario</h3>
+                <p>Students will work with a hypothetical case designed to make accountability challenges concrete:</p>
+                <ul>
+                    <li><strong>System:</strong> Automated emergency housing assistance processing</li>
+                    <li><strong>Failure:</strong> 3,000+ families incorrectly denied due to data mismatches (clerical errors, outdated records)</li>
+                    <li><strong>Key details that distribute responsibility:</strong>
+                        <ul>
+                            <li>Vendor marketed "95% accuracy" from internal testing</li>
+                            <li>State waived pilot period for budget reasons</li>
+                            <li>Denial letters gave no explanation</li>
+                            <li>Appeals took 8-12 weeks</li>
+                            <li>Caseworkers trained to trust system, lacked override authority</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p>This scenario echoes real cases (Michigan's MiDAS, others) without requiring students to research specifics.</p>
+
+                <div class="warning-box">
+                    <h4>Sensitive Topic Preparation</h4>
+                    <p>Some students or their families may have experienced benefits denials, housing instability, or interactions with government bureaucracies. This doesn't require special intervention, but be prepared to:</p>
+                    <ul>
+                        <li>Acknowledge at the start that this scenario may connect to real experiences</li>
+                        <li>Make clear that personal disclosure is never required</li>
+                        <li>Keep focus on systemic accountability rather than personal stories</li>
+                        <li>Redirect if discussion becomes too personal</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- LESSON FLOW SECTION -->
+            <section id="lesson-flow" class="section">
+                <h2>Lesson Flow and Timeline</h2>
+                <div class="timeline">
+                    <h3>Suggested 50-Minute Structure</h3>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:00-0:08<br>(8 min)</div>
+                        <div class="timeline-content">
+                            <strong>Opening and Scenario Review</strong>
+                            <ul>
+                                <li>Frame the lesson's focus: what happens after harm occurs</li>
+                                <li>Review BenefitCheck scenario together</li>
+                                <li>Introduce the "Observed Patterns" as analytical tools</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:08-0:18<br>(10 min)</div>
+                        <div class="timeline-content">
+                            <strong>Round 1: Position Building</strong>
+                            <ul>
+                                <li>Assign roles to groups</li>
+                                <li>Groups discuss: What did your role control? What was outside your control? How does your role explain what went wrong?</li>
+                                <li>Groups prepare to present their perspective</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:18-0:28<br>(10 min)</div>
+                        <div class="timeline-content">
+                            <strong>Round 2: Listening Across Roles</strong>
+                            <ul>
+                                <li>Each group shares (1.5-2 min each)</li>
+                                <li>Other groups note: where responsibility is accepted, deferred, or unclear</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:28-0:36<br>(8 min)</div>
+                        <div class="timeline-content">
+                            <strong>Round 3: Cross-Role Questions</strong>
+                            <ul>
+                                <li>Groups question each other about decision points</li>
+                                <li>Focus on alternatives, information, and assumptions</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:36-0:44<br>(8 min)</div>
+                        <div class="timeline-content">
+                            <strong>Round 4: Whole-Class Synthesis</strong>
+                            <ul>
+                                <li>Where was responsibility clearest? Hardest to trace?</li>
+                                <li>Review accountability approaches (Section G)</li>
+                                <li>Closing discussion questions</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:44-0:50<br>(6 min)</div>
+                        <div class="timeline-content">
+                            <strong>Field Journal Reflection</strong>
+                            <ul>
+                                <li>Students respond to three prompts individually</li>
+                                <li>Quiet writing time—no discussion</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FACILITATION SECTION -->
+            <section id="facilitation" class="section">
+                <h2>Detailed Facilitation Guide</h2>
+                
+                <h3>Opening (8 minutes)</h3>
+                <div class="script-box">
+                    <div class="script-label">Suggested Opening Script</div>
+                    <p>"In earlier lessons, we looked at how AI systems are designed and how different fairness definitions produce different outcomes. Today we're asking a different question: what happens when an AI system causes harm? Not 'how do we prevent it'—but 'who is responsible after it happens?'</p>
+                    <p>This turns out to be harder to answer than you might think. Let's look at a scenario."</p>
+                </div>
+
+                <p>Walk through the BenefitCheck scenario together. Highlight these details:</p>
+                <ul>
+                    <li>3,000 families affected over 6 months</li>
+                    <li>Errors were clerical (name spellings, outdated addresses)—not fraud</li>
+                    <li>Families weren't told an algorithm was involved</li>
+                    <li>Appeals took 8-12 weeks; some families lost housing before they could appeal</li>
+                </ul>
+
+                <div class="script-box">
+                    <div class="script-label">Connecting to Observed Patterns</div>
+                    <p>"Before we assign roles, let's notice some patterns in this scenario. The system made the same kind of error thousands of times—that's scale and speed. The families didn't know an algorithm was involved—that's limited visibility. The caseworkers were trained to trust the system—that's deference. And the people who lost housing weren't the people who chose to deploy the system—that's distance between decision and consequence."</p>
+                </div>
+
+                <div class="tip-box">
+                    <h4>Acknowledging Sensitivity</h4>
+                    <p>Add briefly: "This scenario is hypothetical, but situations like it have happened in the real world. Some of you may have personal connections to benefits systems or housing instability. You're welcome to draw on that experience or not—personal disclosure is never required. We're focusing on how accountability works in systems like this."</p>
+                </div>
+            </section>
+
+            <!-- ROUND 1 SECTION -->
+            <section id="round1" class="section">
+                <h2>Round 1: Position Building (10 minutes)</h2>
+
+                <h3>Setup</h3>
+                <p>Divide class into groups of 3-5. Distribute role cards. Emphasize that everyone in a group shares the same role.</p>
+
+                <div class="script-box">
+                    <div class="script-label">Instructions to Students</div>
+                    <p>"Your group has been assigned a role in the BenefitCheck situation. For the next 8 minutes, discuss these questions from your role's perspective:</p>
+                    <ul style="font-style: normal; margin-top: 0.5rem;">
+                        <li>What decisions did your role have control over?</li>
+                        <li>What decisions were outside your role's control?</li>
+                        <li>How does your role explain what went wrong?</li>
+                    </ul>
+                    <p>You're not debating whether your role is guilty or innocent. You're trying to understand how your role sees the situation. Prepare to share your perspective with the class."</p>
+                </div>
+
+                <h3>What Each Role Will Likely Emphasize</h3>
+                <table>
+                    <tr>
+                        <th>Role</th>
+                        <th>What They'll Point To</th>
+                        <th>What They're Exposed On</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Harmed Person</strong></td>
+                        <td>No explanation given, appeals inaccessible, no way to know algorithm was involved</td>
+                        <td>(This role has limited "exposure"—they're primarily witnesses to the failure)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Builder</strong></td>
+                        <td>Built to state specifications, 95% accuracy in testing, wasn't told pilot was waived</td>
+                        <td>Marketed accuracy without real-world validation; didn't flag data quality risks</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Deployer</strong></td>
+                        <td>Followed procurement process, trusted vendor claims, had budget pressure from above</td>
+                        <td>Waived pilot period, designed inadequate appeals process, didn't monitor outcomes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Frontline Worker</strong></td>
+                        <td>Followed training, lacked override authority, may have flagged concerns internally</td>
+                        <td>May have seen patterns but didn't escalate; deferred to system despite doubts</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Policymaker</strong></td>
+                        <td>Set policy goals, approved funding, relied on agency expertise</td>
+                        <td>Created budget pressure, didn't require transparency or impact assessment</td>
+                    </tr>
+                </table>
+
+                <h3>During Group Work</h3>
+                <p>Circulate and listen. You're monitoring for:</p>
+                <ul>
+                    <li><strong>Staying in role:</strong> Gently redirect groups that slip into judging their role rather than inhabiting it</li>
+                    <li><strong>Using scenario details:</strong> Prompt groups to reference specific facts from the scenario</li>
+                    <li><strong>Preparing to share:</strong> Ensure each group designates a spokesperson</li>
+                </ul>
+
+                <div class="tip-box">
+                    <h4>If a Group Struggles</h4>
+                    <p>Ask: "What information did your role have at the time? What decisions were you making? What were you relying on?" This helps them think from inside the role rather than judging it from outside.</p>
+                </div>
+            </section>
+
+            <!-- ROUNDS 2-3 SECTION -->
+            <section id="round2" class="section">
+                <h2>Rounds 2-3: Sharing and Questioning (18 minutes)</h2>
+
+                <h3>Round 2: Listening Across Roles (10 minutes)</h3>
+                <p>Each group presents their role's perspective (1.5-2 minutes each). Other students take notes on:</p>
+                <ul>
+                    <li>Where responsibility is accepted</li>
+                    <li>Where responsibility is deferred to another role</li>
+                    <li>Where responsibility is unclear</li>
+                </ul>
+
+                <div class="script-box">
+                    <div class="script-label">Transition Between Presentations</div>
+                    <p>After each group, briefly acknowledge: "So from the [role]'s perspective, the key decisions were... and they point to [other role] as having control over..." This helps students track the chain.</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>What to Listen For</h4>
+                    <p>The power of this activity is that every role constructs a coherent defense. Listen for the pattern: each role accepts responsibility for their narrow domain while pointing to decisions that were "outside their control." By the time all five groups have presented, responsibility has been passed around the entire circle—and back to the beginning.</p>
+                </div>
+
+                <h3>Round 3: Cross-Role Questions (8 minutes)</h3>
+                <p>Groups may now question each other. Model the tone you want:</p>
+
+                <div class="script-box">
+                    <div class="script-label">Framing for Students</div>
+                    <p>"Now you can ask questions of other roles. The goal isn't to assign blame—it's to understand decision points. Good questions focus on: What alternatives were available? What information did you have? What assumptions guided your decisions?"</p>
+                </div>
+
+                <h4>Example Questions to Prompt If Needed:</h4>
+                <ul>
+                    <li>To Builder: "You said you built to specifications. Did you flag any concerns about data quality?"</li>
+                    <li>To Deployer: "You said you trusted vendor claims. What would have happened if you'd run the pilot?"</li>
+                    <li>To Frontline Worker: "You said you lacked override authority. Did you ever raise concerns? What happened?"</li>
+                    <li>To Policymaker: "You said you relied on agency expertise. Did you require any reporting on outcomes?"</li>
+                    <li>To Harmed Person: "What would have helped you understand or challenge the decision?"</li>
+                </ul>
+
+                <div class="warning-box">
+                    <h4>If Questioning Becomes Accusatory</h4>
+                    <p>Redirect: "Remember, we're mapping decision points, not assigning guilt. The question isn't 'whose fault is this?' It's 'what decisions surrounded the use of this system?' Let's rephrase that question."</p>
+                </div>
+            </section>
+
+            <!-- ROUND 4 SECTION -->
+            <section id="round4" class="section">
+                <h2>Round 4: Whole-Class Synthesis (8 minutes)</h2>
+
+                <h3>Synthesis Questions</h3>
+                <p>Facilitate discussion around these questions:</p>
+
+                <div class="script-box">
+                    <div class="script-label">Question 1</div>
+                    <p>"Where was responsibility most clearly assigned? Was there any role where everyone agreed 'yes, they could have done something different'?"</p>
+                </div>
+
+                <p>Students may identify the Deployer (waived pilot, designed inadequate appeals) or Builder (marketed accuracy without real-world validation). Accept these answers, but note that even these roles had constraints.</p>
+
+                <div class="script-box">
+                    <div class="script-label">Question 2</div>
+                    <p>"Where did responsibility become hardest to trace? Where did it seem to disappear?"</p>
+                </div>
+
+                <p>This is the key insight. Responsibility often disappears in the gaps: between Builder and Deployer (who validates accuracy claims?), between Deployer and Policymaker (who sets the timeline?), between system and worker (who has override authority?).</p>
+
+                <div class="script-box">
+                    <div class="script-label">Question 3</div>
+                    <p>"What would have made accountability clearer in this system?"</p>
+                </div>
+
+                <p>This transitions to Section G's accountability approaches. Students might mention: requiring pilots, giving workers override authority, providing explanations to affected people, requiring impact assessments.</p>
+
+                <h3>Connecting to Accountability Approaches</h3>
+                <p>Briefly review Section G's four approaches:</p>
+                <ul>
+                    <li><strong>Strict Liability:</strong> Deployer is responsible regardless of intent. Would this have changed the state's decision to waive the pilot?</li>
+                    <li><strong>Explainability Requirements:</strong> Families would have received an explanation. Would this have surfaced errors faster?</li>
+                    <li><strong>Human Review Rights:</strong> Meaningful appeal with override authority. Would this have prevented housing loss?</li>
+                    <li><strong>Impact Assessments:</strong> Required before deployment. Would this have flagged data quality risks?</li>
+                </ul>
+
+                <div class="tip-box">
+                    <h4>The Key Insight</h4>
+                    <p>None of these approaches "solves" accountability—each addresses a specific gap while creating new tradeoffs. The goal isn't to find the perfect solution but to understand where accountability breaks down and what interventions might help.</p>
+                </div>
+
+                <h3>Closing Discussion</h3>
+                <p>If time permits, pose Section H's closing questions:</p>
+                <ul>
+                    <li>What kinds of decisions should not be delegated to automated systems alone?</li>
+                    <li>What information should people receive when an algorithm affects them?</li>
+                    <li>What responsibilities should follow from choosing to deploy AI at scale?</li>
+                </ul>
+
+                <div class="script-box">
+                    <div class="script-label">Addressing "The Algorithm Did It"</div>
+                    <p>"One phrase you might hear in situations like this: 'the algorithm did it.' Notice what that phrase does—it names the mechanism but not the decisions. It doesn't tell us who chose to rely on that mechanism, who configured it, who ignored warnings, or who benefited from using it. When you hear 'the algorithm did it,' treat it as a starting point, not a conclusion. Ask: what decisions surrounded the use of this system?"</p>
+                </div>
+            </section>
+
+            <!-- ASSESSMENT SECTION -->
+            <section id="assessment" class="section">
+                <h2>Assessment and Mastery Points</h2>
+
+                <h3>Field Journal Prompts</h3>
+                <p>Students respond to these three prompts in the final 6 minutes:</p>
+                <ol>
+                    <li><strong>Accountability Gaps:</strong> In today's discussion, where did responsibility become hardest to assign? What factors made it unclear?</li>
+                    <li><strong>Power Analysis:</strong> Which role in the activity had the greatest decision-making power, and which had the least?</li>
+                    <li><strong>Strengthening Accountability:</strong> Based on the discussion, describe one condition that would make algorithmic accountability stronger.</li>
+                </ol>
+
+                <h3>What Strong Responses Include</h3>
+
+                <h4>Prompt 1 (Accountability Gaps):</h4>
+                <div class="perspective-card">
+                    <strong>Example:</strong> "Responsibility was hardest to assign between the vendor and the state. The vendor said they built to specifications; the state said they trusted vendor claims. Neither felt responsible for validating that '95% accuracy' meant anything in the real world. The gap was in who checks the claims—and no one did."
+                </div>
+
+                <h4>Prompt 2 (Power Analysis):</h4>
+                <div class="perspective-card">
+                    <strong>Example:</strong> "The policymaker had the most power—they set the budget pressure and efficiency targets that drove everything else. The harmed person had the least—they didn't know an algorithm was involved, couldn't get an explanation, and had to wait 12 weeks for an appeal while losing their housing."
+                </div>
+
+                <h4>Prompt 3 (Strengthening Accountability):</h4>
+                <div class="perspective-card">
+                    <strong>Example:</strong> "One condition that would strengthen accountability is requiring meaningful human review before any denial takes effect. In BenefitCheck, denials went out automatically. If a human had to review denials before families were notified, someone would have noticed the pattern of data mismatch errors."
+                </div>
+
+                <h3>Mastery Point Rubric (1-2-3-4)</h3>
+                <table class="rubric-table">
+                    <tr>
+                        <th>Points</th>
+                        <th>Criteria</th>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td><strong>Exemplary:</strong> Actively contributes to group and cross-role discussion. Makes explicit connections between roles. Field journal shows nuanced understanding of accountability gaps with specific examples from the scenario. Proposes thoughtful conditions for stronger accountability.</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><strong>Proficient:</strong> Participates meaningfully in discussions. Demonstrates understanding of distributed responsibility. Field journal addresses all prompts with clear reasoning and references to the scenario.</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><strong>Developing:</strong> Limited participation in discussions. Demonstrates partial understanding of accountability challenges. Field journal responses are brief or general without specific scenario references.</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td><strong>Beginning:</strong> Minimal participation. Limited evidence of understanding distributed responsibility. Field journal incomplete or off-topic.</td>
+                    </tr>
+                </table>
+
+                <div class="highlight-box">
+                    <h4>Assessment Note</h4>
+                    <p>A score of 3 is full credit. Discussion Days assess engagement with ideas and reasoning quality, not "right answers." Students who thoughtfully defend an accountability approach you disagree with can still earn full marks.</p>
+                </div>
+            </section>
+
+            <!-- CHALLENGES SECTION -->
+            <section id="challenges" class="section">
+                <h2>Potential Challenges</h2>
+
+                <h3>Challenge: Students want to declare one role "guilty"</h3>
+                <p><strong>Response:</strong> "I understand the impulse—someone caused harm. But notice that each role can point to constraints they faced. The Deployer had budget pressure. The Builder wasn't told about the waived pilot. The question isn't 'who's guilty?' It's 'what structures allowed harm to occur without clear accountability?'"</p>
+
+                <h3>Challenge: The "Harmed Person" role feels passive</h3>
+                <p><strong>Response:</strong> This role is intentionally different—they're witnesses to the system, not decision-makers within it. Their perspective matters because they can articulate what information was missing and what processes failed them. If the group struggles, prompt: "What would have helped you understand or challenge what happened?"</p>
+
+                <h3>Challenge: Discussion becomes abstract</h3>
+                <p><strong>Response:</strong> Return to scenario specifics: "Let's go back to BenefitCheck. The state waived the pilot to meet a budget deadline. Who made that decision? What would have happened if they hadn't?"</p>
+
+                <h3>Challenge: Students say "just don't use algorithms"</h3>
+                <p><strong>Response:</strong> "That's one position. But consider: 3,000 applications in 6 months is a lot of decisions. Manual processing has its own errors and delays. The question isn't algorithm vs. no algorithm—it's what conditions should surround algorithmic use? What safeguards, what transparency, what recourse?"</p>
+
+                <h3>Challenge: A student shares personal experience with benefits systems</h3>
+                <p><strong>Response:</strong> Thank them for sharing. Don't probe further. Connect back to the lesson: "That experience is exactly why understanding accountability matters. Thank you for bringing that perspective." Redirect to systemic analysis rather than personal narrative.</p>
+
+                <h3>Challenge: Students struggle to see their role's perspective</h3>
+                <p><strong>Response:</strong> Ask: "What information did your role have at the time of each decision? What pressures were they under? What seemed reasonable given what they knew?" This helps students reason from inside the role rather than judging it from outside.</p>
+            </section>
+
+            <!-- LOOKING AHEAD SECTION -->
+            <section id="looking-ahead" class="section">
+                <h2>Looking Ahead</h2>
+
+                <h3>Connections Across Chapter 6</h3>
+                <p>This lesson completes a conceptual arc:</p>
+                <ul>
+                    <li><strong>Lesson 6.3:</strong> Multiple stakeholders experience the same system differently</li>
+                    <li><strong>Lesson 6.4:</strong> Fairness definitions conflict; someone must choose</li>
+                    <li><strong>Lesson 6.7:</strong> When harm occurs, accountability is distributed and often unclear</li>
+                </ul>
+
+                <div class="script-box">
+                    <div class="script-label">Closing Frame</div>
+                    <p>"Throughout Chapter 6, we've seen that AI in high-stakes decisions raises questions that can't be solved by better algorithms alone. Fairness requires value choices. Accountability requires governance structures. These are human problems that require human judgment—even when the systems involved are automated."</p>
+                </div>
+
+                <h3>Key Takeaways to Reinforce</h3>
+                <ol>
+                    <li><strong>Responsibility is distributed:</strong> Algorithmic systems are built, deployed, used, and governed by many actors</li>
+                    <li><strong>Each actor can point elsewhere:</strong> Coherent defenses exist for every role, creating accountability gaps</li>
+                    <li><strong>Patterns make accountability harder:</strong> Scale, distance, deference, and limited visibility obscure responsibility</li>
+                    <li><strong>"The algorithm did it" is a starting point:</strong> Ask what decisions surrounded the system's use</li>
+                    <li><strong>Different approaches address different gaps:</strong> Strict liability, explainability, human review, and impact assessments each shift responsibility differently</li>
+                </ol>
+
+                <h3>Creative Project Connection</h3>
+                <p>Encourage students to consider: How might accountability challenges appear in your creative project? If your story involves AI causing harm, who would be held responsible? How might that responsibility be contested or unclear?</p>
+            </section>
+
+        </div>
+    </div>
+</body>
+</html>
